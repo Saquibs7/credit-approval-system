@@ -339,3 +339,23 @@ credit-approval-system/
 ├── .env
 └── README.md
 ```
+// here i am pasting this if you face any migration issue you need to migrate each individual table
+Migrations for 'customers':
+  /app/apps/customers/migrations/0001_initial.py
+    - Create model Customer
+root@f5c05cb185c2:/app/backend# python manage.py migrate
+Operations to perform:
+  Apply all migrations: admin, auth, contenttypes, customers, sessions
+Running migrations:
+  Applying customers.0001_initial... OK
+root@f5c05cb185c2:/app/backend# python manage.py makemigrations loans
+Migrations for 'loans':
+  /app/apps/loans/migrations/0001_initial.py
+    - Create model Loan
+root@f5c05cb185c2:/app/backend# python manage.py makemigrations loans
+No changes detected in app 'loans'
+root@f5c05cb185c2:/app/backend# python manage.py migrate
+Operations to perform:
+  Apply all migrations: admin, auth, contenttypes, customers, loans, sessions
+Running migrations:
+  Applying loans.0001_initial... OK
